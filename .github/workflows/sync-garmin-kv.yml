@@ -50,3 +50,18 @@ jobs:
           GARMIN_PASSWORD: ${{ secrets.GARMIN_PASSWORD }}
           UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
           UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+
+  # GitHub disables scheduled workflows after 60 days without repo commits.
+  # Re-enabling the workflow through the API resets that inactivity timer,
+  # so each run keeps the daily schedule alive without dummy commits.
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Reset the scheduled-workflow inactivity timer
+        run: gh api --method PUT "repos/$REPO/actions/workflows/sync-garmin-kv.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}

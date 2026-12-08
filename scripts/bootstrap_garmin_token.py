@@ -39,9 +39,7 @@ from garminconnect import (
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 logger = logging.getLogger("garmin_sync")
 
-TOKEN_KEY = (
-    "garmin:tokens"  # noqa: S105  # nosec B105 -- a KV key name, not a credential
-)
+TOKEN_KEY = "garmin:tokens"  # noqa: S105  # nosec B105 -- a KV key name, not a credential
 
 
 def get_redis() -> Redis:
